@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+*.spec
+build/
+dist/
+build-site/
+dist-site/
+web/marketplace.db
+web/uploads/
+data/
+temp

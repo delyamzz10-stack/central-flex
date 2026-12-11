@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Carrinho{% endblock %}
+{% block content %}
+<div class="card tabela">
+  <div class="eyebrow">Checkout · Passo 1 · Resumo</div>
+  <h1>Seu carrinho</h1>
+  <table>
+    <tr><th>Compra</th><th>Local</th><th>Preço</th><th></th></tr>
+    {% for i in itens %}
+      <tr>
+        <td><strong>{{ i.nome }}</strong></td>
+        <td>{{ i.cidade }}, {{ i.estado }} · {{ i.zip }}</td>
+        <td class="gold">${{ '%.2f' % preco }}</td>
+        <td><a class="btn danger small" href="{{ url_for('remover', item_id=i.id) }}">Remover</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4" class="muted">Carrinho vazio. <a href="{{ url_for('catalogo') }}">Ver ofertas</a></td></tr>
+    {% endfor %}
+  </table>
+
+  <form method="post" action="{{ url_for('cupom') }}" style="display:flex;gap:8px;max-width:420px;margin:18px 0">
+    <input name="codigo" placeholder="Cupom de desconto" value="">
+    <button class="btn secondary">Aplicar</button>
+  </form>
+
+  <div class="total-line"><span>{{ itens|length }} compra(s)</span><span>${{ '%.2f' % (itens|length * preco) }}</span></div>
+  {% if desconto %}<div class="total-line"><span>Desconto</span><span class="gold">-${{ '%.2f' % desconto }}</span></div>{% endif %}
+  <div class="total-line forte"><span>Total</span><span class="gold">${{ '%.2f' % total }}</span></div>
+  <a class="btn" style="display:block;width:100%;margin-top:18px" href="{{ url_for('pagamento') }}">Continuar para Pagamento →</a>
+</div>
+{% endblock %}

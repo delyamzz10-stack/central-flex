@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Pagamento{% endblock %}
+{% block content %}
+<div class="card" style="max-width:620px;margin:0 auto">
+  <div class="steps">
+    <span class="step ok">✓ Resumo</span>
+    <span class="step ativo">2 Pagamento</span>
+    <span class="step">3 Confirmação</span>
+  </div>
+  <div class="eyebrow">Checkout · Passo 2 · Pagamento</div>
+
+  <form method="post">
+    <label class="card" style="display:flex;justify-content:space-between;align-items:center;margin:14px 0;cursor:pointer">
+      <span>
+        <input type="radio" name="metodo" value="stripe" checked style="width:auto;margin-right:8px">
+        <strong>Cartão · Stripe</strong>
+        <div class="muted" style="margin-left:24px">Página segura da Stripe (cartão, Apple Pay, Google Pay, Link)</div>
+        <span class="badge pago" style="margin-left:24px">Aprovação e liberação na hora · instantânea</span>
+      </span>
+      <span class="gold">✓</span>
+    </label>
+
+    <label class="card" style="display:flex;justify-content:space-between;align-items:center;margin:14px 0;cursor:pointer">
+      <span>
+        <input type="radio" name="metodo" value="zelle" style="width:auto;margin-right:8px">
+        <strong>Zelle</strong>
+        <div class="muted" style="margin-left:24px">Transferência + comprovante · liberação após confirmação manual</div>
+        <span class="badge pendente" style="margin-left:24px">Pendente de aprovação · até 48h</span>
+      </span>
+    </label>
+
+    <div class="card" style="margin:16px 0">
+      {% for i in itens %}
+        <div class="total-line"><span>{{ i.nome }} · {{ i.cidade }}, {{ i.estado }} · {{ i.zip }}</span><span>${{ '%.2f' % preco }}</span></div>
+      {% endfor %}
+      <div class="total-line forte"><span>Total</span><span class="gold">${{ '%.2f' % total }}</span></div>
+    </div>
+
+    <div class="muted" style="font-size:12px">
+      <div>ⓘ Zelle pode levar até 48 horas; cartão é instantâneo.</div>
+      <div>✓ Não guardamos dados do seu cartão.</div>
+      <div>✉ O pedido aparece em Minhas Compras após a confirmação.</div>
+      <div>⊘ Ao confirmar, o nome fica reservado por 5 minutos.</div>
+    </div>
+
+    <button class="btn" style="width:100%;margin-top:18px">🔒 Finalizar e pagar ${{ '%.2f' % total }}</button>
+    <a class="muted" style="display:block;text-align:center;margin-top:12px" href="{{ url_for('carrinho') }}">← Voltar ao resumo</a>
+  </form>
+</div>
+{% endblock %}

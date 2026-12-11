@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Minhas Compras{% endblock %}
+{% block content %}
+<div class="eyebrow">Área do comprador</div>
+<h1>Minhas Compras</h1>
+<p class="muted">Seus pedidos ficam guardados aqui. A entrega é feita pelo administrador.</p>
+
+<div class="grid grid-4" style="margin:20px 0">
+  <div class="card"><div class="muted" style="font-size:11px">COMPRAS</div><h2>{{ resumo.compras or 0 }}</h2></div>
+  <div class="card"><div class="muted" style="font-size:11px">COMPRAS ADQUIRIDAS</div><h2>{{ resumo.pagas or 0 }}</h2></div>
+  <div class="card"><div class="muted" style="font-size:11px">TOTAL INVESTIDO</div><h2 class="gold">${{ '%.2f' % (resumo.investido or 0) }}</h2></div>
+  <div class="card"><div class="muted" style="font-size:11px">PEDIDOS PENDENTES</div><h2>{{ (resumo.compras or 0) - (resumo.pagas or 0) }}</h2></div>
+</div>
+
+<div style="display:flex;gap:8px;margin-bottom:12px">
+  <span class="chip gold">Todas</span><span class="chip">Pagas</span><span class="chip">Pendentes</span>
+  <input style="max-width:260px;margin-left:auto" placeholder="Buscar por e-mail ou cidade">
+</div>
+
+<div class="card tabela">
+  <table>
+    <tr><th>#</th><th>Compra</th><th>Local</th><th>Método</th><th>Status</th><th>Total</th></tr>
+    {% for p in pedidos %}
+      <tr>
+        <td>#{{ p.id }}</td>
+        <td><strong>{{ p.vaga }}</strong></td>
+        <td>{{ p.cidade }}, {{ p.estado }} · {{ p.zip }}</td>
+        <td>{{ p.metodo|upper }}</td>
+        <td><span class="badge {{ p.status }}">{{ p.status }}</span></td>
+        <td class="gold">${{ '%.2f' % p.total }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="muted" style="text-align:center;padding:30px">Nenhuma compra encontrada. <a href="{{ url_for('catalogo') }}">Ver ofertas</a></td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+CENTRAL FLEX - versao executavel (sem Python, sem pip)
+
+1. Extraia esta pasta.
+2. Execute CentralFlex.exe.
+3. Abra no navegador: http://127.0.0.1:5000
+
+NAO feche a janela preta enquanto usar o site.
+
+ADMINISTRADOR
+  URL: /admin/login
+  E-mail: admin@centralflex.local
+  Senha: admin123
+
+COMPRADOR
+  URL: /login
+  E-mail: comprador@teste.com
+  Senha: senha12345
+
+O estoque comeca vazio. Cadastre contas no painel admin ou suba um CSV.
+O banco fica em web/marketplace.db, ao lado do executavel.

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Conta{% endblock %}
+{% block content %}
+<h1>Conta</h1>
+
+<div class="card" style="margin-bottom:18px">
+  <h2>Dados do cadastro</h2>
+  <p class="muted">Estes campos são gerenciados pela plataforma.</p>
+  <div class="form-grid">
+    <div><label>NOME</label><input value="{{ user.nome }}" disabled></div>
+    <div><label>NOME COMPLETO</label><input value="{{ user.nome_completo or '' }}" disabled></div>
+    <div><label>E-MAIL</label><input value="{{ user.email }}" disabled></div>
+    <div><label>SEXO</label><input value="{{ user.sexo or '' }}" disabled></div>
+    <div><label>PAÍS</label><input value="{{ user.pais or '' }}" disabled></div>
+    <div><label>ESTADO</label><input value="{{ user.estado or '' }}" disabled></div>
+    <div><label>ZIP CODE</label><input value="{{ user.zip_code or '' }}" disabled></div>
+    <div><label>SSN</label><input value="{{ user.ssn or '' }}" disabled></div>
+    <div><label>TELEFONE</label><input value="{{ user.telefone or '' }}" disabled></div>
+    <div><label>DATA DE NASCIMENTO</label><input value="{{ user.nascimento or '' }}" disabled></div>
+    <div style="grid-column:1/-1"><label>ENDEREÇO</label><textarea disabled>{{ user.endereco or '' }}</textarea></div>
+  </div>
+  <p class="muted" style="margin-top:12px">Para alterar seus dados, entre em contato com o suporte.</p>
+</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <h2>Segurança</h2>
+    <p class="muted">Único campo editável pelo comprador.</p>
+    <form method="post" class="form-grid">
+      <input type="hidden" name="acao" value="senha">
+      <div style="grid-column:1/-1"><label>SENHA ATUAL</label><input type="password" name="atual" required></div>
+      <div><label>NOVA SENHA</label><input type="password" name="nova" minlength="8" required></div>
+      <div><label>CONFIRMAR NOVA SENHA</label><input type="password" name="confirmar" minlength="8" required></div>
+      <div style="grid-column:1/-1"><p class="muted" style="font-size:11px">Mínimo de 8 caracteres e pelo menos 1 caractere especial.</p><button class="btn">Alterar senha</button></div>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="alerta">⚠ Esta solicitação será revisada pelo ADM. Somente aprovamos vendedores com dados verificados.</div>
+    <h2>Quero ser vendedor</h2>
+    <form method="post" class="form-grid" style="margin-top:10px">
+      <input type="hidden" name="acao" value="vendedor">
+      <div><label>WHATSAPP *</label><input name="whatsapp" value="{{ user.whatsapp or '' }}" placeholder="+1 (000) 000-0000"></div>
+      <div><label>TELEGRAM *</label><input name="telegram" value="{{ user.telegram or '' }}" placeholder="@seuusuario"></div>
+      <div style="grid-column:1/-1"><label>E-MAIL DE CONTATO COMERCIAL *</label><input name="email_contato" placeholder="comercial@empresa.com"></div>
+      <div style="grid-column:1/-1"><label>COMO VOCÊ PRETENDE OPERAR NA PLATAFORMA? *</label><textarea name="descricao" placeholder="Descreva sua operação, origem das compras e capacidade de atendimento.">{{ user.descricao or '' }}</textarea></div>
+      <div style="grid-column:1/-1"><button class="btn">Requer aprovação</button></div>
+    </form>
+    {% if user.papel == 'vendedor' %}
+      <p class="muted">Status: {% if user.aprovado %}aprovado{% else %}aguardando aprovação do ADM{% endif %}</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

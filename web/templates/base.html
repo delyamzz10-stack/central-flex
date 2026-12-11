@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CENTRAL FLEX{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('home') }}">
+      <span class="shield">◈</span>
+      <span>CENTRAL FLEX<small>OPORTUNIDADES VERIFICADAS</small></span>
+    </a>
+    <nav>
+      <a href="{{ url_for('home') }}">Início</a>
+      <a href="{{ url_for('catalogo') }}">Catálogo</a>
+      <a href="{{ url_for('minhas_vagas') }}">Minhas Compras</a>
+      <a href="{{ url_for('mapa') }}">MAPA</a>
+      <a href="{{ url_for('como_funciona') }}">Como Funciona</a>
+    </nav>
+    <div class="top-right">
+      {% if usuario %}<span class="hello">Olá, {{ usuario.nome.split(' ')[0] }}!</span>{% endif %}
+      <span class="lang">PT</span>
+      {% if usuario and usuario.papel == 'admin' %}
+        <a class="btn small" href="{{ url_for('admin') }}">Painel</a>
+      {% endif %}
+      {% if usuario %}<a class="logout" href="{{ url_for('logout') }}">Sair</a>{% endif %}
+    </div>
+  </header>
+
+  {% with mensagens = get_flashed_messages() %}
+    {% if mensagens %}
+      <div class="flashes">
+        {% for mensagem in mensagens %}<div class="flash">{{ mensagem }}</div>{% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <a class="whatsapp" href="https://chat.whatsapp.com/C0mgJlD3pGp5MxriOoGVzt?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener" title="Suporte">◉</a>
+
+  <footer class="footer">
+    CENTRAL FLEX © 2026 v2.29 · Conexão protegida e monitorada pelo ADM
+  </footer>
+</body>
+</html>

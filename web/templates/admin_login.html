@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Acesso · Administrador{% endblock %}
+{% block content %}
+<div class="auth-card">
+  <div class="eyebrow">Acesso · Administrador</div>
+  <h1>Painel do proprietário</h1>
+  <p class="muted">Entre com a conta de administrador para gerenciar estoque e pedidos.</p>
+  <div class="card" style="margin-top:16px">
+    <form method="post" class="form-grid">
+      <div style="grid-column:1/-1"><label>E-MAIL</label><input name="email" type="email" placeholder="admin@centralflex.local" required></div>
+      <div style="grid-column:1/-1"><label>SENHA</label><input name="senha" type="password" required></div>
+      <div style="grid-column:1/-1"><button class="btn" style="width:100%">→ Entrar no painel</button></div>
+    </form>
+  </div>
+  <p style="margin-top:14px">É comprador? <a href="{{ url_for('login') }}">Acesso do comprador</a></p>
+</div>
+{% endblock %}

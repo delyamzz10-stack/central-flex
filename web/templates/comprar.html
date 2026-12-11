@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Checkout · Escolha o nome{% endblock %}
+{% block content %}
+<div class="modal-wrap">
+  <div class="modal">
+    <div class="steps">
+      <span class="step ativo">1 Resumo</span>
+      <span class="step">2 Pagamento</span>
+      <span class="step">3 Confirmação</span>
+    </div>
+
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:6px">
+      <span class="sigla">{{ item.sigla }}</span>
+      <div>
+        <strong style="font-size:18px">{{ item.cidade }}</strong>
+        <div class="muted">{{ item.estado }} · {{ item.zip }} · {{ itens|length }} nomes disponíveis</div>
+      </div>
+      <a class="muted" style="margin-left:auto" href="{{ url_for('catalogo') }}">✕</a>
+    </div>
+
+    <div class="tabs">
+      <a class="tab {% if modo == 'nome' %}ativo{% endif %}" href="{{ url_for('comprar', item_id=item.id, modo='nome') }}">Escolher o nome</a>
+      <a class="tab {% if modo == 'quantidade' %}ativo{% endif %}" href="{{ url_for('comprar', item_id=item.id, modo='quantidade') }}">Por quantidade</a>
+    </div>
+
+    {% if modo == 'nome' %}
+      <div class="eyebrow">Checkout · Escolha o nome da compra</div>
+      <div style="margin:10px 0 14px">
+        <strong>{{ itens|length }}</strong> nomes disponíveis
+        <span class="chip">Todos</span>
+        <span class="chip">♂ Masc. {{ masc }}</span>
+        <span class="chip">♀ Fem. {{ fem }}</span>
+      </div>
+      <div class="lista-nomes">
+        {% for i in itens %}
+          <div class="nome-linha">
+            <span>
+              <span class="avatar {% if i.genero == 'feminino' %}f{% endif %}">{{ i.nome[0] }}</span>
+              {{ i.nome }}
+            </span>
+            <form method="post" action="{{ url_for('comprar', item_id=i.id) }}">
+              <input type="hidden" name="modo" value="nome">
+              <button class="btn small">Pegar</button>
+            </form>
+          </div>
+        {% else %}
+          <div class="muted">Nenhum nome disponível nesta cidade.</div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="eyebrow">Checkout · Passo 1 · Resumo</div>
+      <form method="post" action="{{ url_for('comprar', item_id=item.id) }}">
+        <input type="hidden" name="modo" value="quantidade">
+        <label>GÊNERO DAS COMPRAS</label>
+        <div class="grid grid-3">
+          <label class="card" style="margin:0"><input type="radio" name="genero" value="masculino" checked> ♂ Masculino ({{ masc }})</label>
+          <label class="card" style="margin:0"><input type="radio" name="genero" value="feminino"> ♀ Feminino ({{ fem }})</label>
+          <label class="card" style="margin:0"><input type="radio" name="genero" value="misto"> ⚥ Misto</label>
+        </div>
+        <label>QUANTIDADE</label>
+        <input type="number" name="quantidade" value="1" min="1" max="20" style="width:110px">
+        <span class="muted">${{ '%.2f' % preco }} cada</span>
+        <div class="alerta">Os nomes das compras aparecem em Minhas Compras depois do pagamento.</div>
+        <button class="btn">Continuar para o carrinho →</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
