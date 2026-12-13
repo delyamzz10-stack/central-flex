@@ -13,17 +13,21 @@ import {
   CatalogFiltersBar,
   type CatalogSortKey,
 } from "./CatalogFiltersBar";
-import { CityNamesPreviewModal } from "./CityNamesPreviewModal";
+import { CheckoutModal } from "@/components/checkout/CheckoutModal";
 import { CityOfferCard } from "./CityOfferCard";
 import { StateCatalogGrid } from "./StateCatalogGrid";
 
 interface CatalogBrowserProps {
   items: CatalogItem[];
+  zelleRecipientName: string;
+  zelleRecipientContact: string;
   errorMessage?: string | null;
 }
 
 export function CatalogBrowser({
   items,
+  zelleRecipientName,
+  zelleRecipientContact,
   errorMessage = null,
 }: CatalogBrowserProps) {
   const { t } = useLocale();
@@ -243,8 +247,10 @@ export function CatalogBrowser({
         </Link>
       </div>
 
-      <CityNamesPreviewModal
+      <CheckoutModal
         city={activeCity}
+        zelleRecipientName={zelleRecipientName}
+        zelleRecipientContact={zelleRecipientContact}
         onClose={() => setActiveCity(null)}
       />
     </div>

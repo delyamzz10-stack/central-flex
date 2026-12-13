@@ -7,6 +7,7 @@ dist/
 coverage/
 *.tsbuildinfo
 next-env.d.ts
+.agent/skills/ui-ux-pro-max/data/
 
 # Variaveis de ambiente e segredos
 .env

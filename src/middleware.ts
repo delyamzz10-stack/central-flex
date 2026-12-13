@@ -3,7 +3,13 @@ import { NextResponse, type NextRequest } from "next/server";
 import { DEMO_ROLE_COOKIE, parseDemoRole } from "@/lib/auth/demo-session";
 import { isDemoMode } from "@/lib/env";
 
-const PROTECTED_PREFIXES = ["/ofertas", "/minhas-compras", "/conta", "/admin"];
+const PROTECTED_PREFIXES = [
+  "/ofertas",
+  "/minhas-compras",
+  "/conta",
+  "/checkout",
+  "/admin",
+];
 const AUTH_PAGES = ["/login", "/cadastro", "/esqueci-senha"];
 
 function matchesPrefix(pathname: string, prefixes: string[]): boolean {
@@ -83,6 +89,7 @@ export const config = {
     "/ofertas/:path*",
     "/minhas-compras/:path*",
     "/conta/:path*",
+    "/checkout/:path*",
     "/admin/:path*",
     "/login",
     "/cadastro",
