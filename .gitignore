@@ -20,5 +20,5 @@ yarn-debug.log*
 # Legado / ambiente local
 .venv/
 __pycache__/
-data/
+/data/
 temp/
