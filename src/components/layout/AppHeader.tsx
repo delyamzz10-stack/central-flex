@@ -1,9 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Briefcase,
+  Loader2,
+  LogOut,
   ShieldCheck,
   SlidersHorizontal,
   Store,
@@ -20,7 +23,10 @@ interface AppHeaderProps {
 
 export function AppHeader({ user = null, demoMode = false }: AppHeaderProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const { t } = useLocale();
+  const [loggingOut, setLoggingOut] = useState(false);
+
   const firstName = user?.nome?.split(" ")[0] ?? "";
 
   const buyerTabs = [
@@ -28,6 +34,17 @@ export function AppHeader({ user = null, demoMode = false }: AppHeaderProps) {
     { href: "/minhas-compras", label: t.nav.myOrders, icon: Briefcase },
     { href: "/conta", label: t.nav.account, icon: User },
   ];
+
+  async function handleLogout() {
+    setLoggingOut(true);
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+      router.push("/login");
+      router.refresh();
+    } finally {
+      setLoggingOut(false);
+    }
+  }
 
   return (
     <header className="sticky top-0 z-30 border-b border-hud-border bg-hud-bg/95 backdrop-blur">
@@ -38,7 +55,7 @@ export function AppHeader({ user = null, demoMode = false }: AppHeaderProps) {
       )}
 
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3">
-        <Link href="/" className="flex items-center gap-2.5">
+        <Link href={user ? "/ofertas" : "/login"} className="flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-hud-gold/40 bg-hud-surface text-hud-gold">
             <ShieldCheck className="h-5 w-5" />
           </span>
@@ -59,7 +76,7 @@ export function AppHeader({ user = null, demoMode = false }: AppHeaderProps) {
         </Link>
 
         {user ? (
-          <nav className="order-3 flex w-full items-center justify-center gap-2 sm:order-2 sm:w-auto">
+          <nav className="order-3 flex w-full flex-wrap items-center justify-center gap-2 sm:order-2 sm:w-auto">
             {buyerTabs.map(({ href, label, icon: Icon }) => {
               const active = pathname === href || pathname.startsWith(`${href}/`);
               return (
@@ -80,9 +97,9 @@ export function AppHeader({ user = null, demoMode = false }: AppHeaderProps) {
             {user.papel === "admin" && (
               <Link
                 href="/admin"
-                className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
+                className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition ${
                   pathname.startsWith("/admin")
-                    ? "border-hud-gold bg-hud-gold text-[#161105]"
+                    ? "border-hud-gold bg-hud-gold text-[#141007]"
                     : "border-hud-gold/40 bg-hud-surface text-hud-gold hover:bg-hud-surface-2"
                 }`}
               >
@@ -103,6 +120,21 @@ export function AppHeader({ user = null, demoMode = false }: AppHeaderProps) {
             </Link>
           )}
           <LanguageSwitcher />
+          {user && (
+            <button
+              type="button"
+              onClick={handleLogout}
+              disabled={loggingOut}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-hud-border bg-hud-surface px-3 py-1.5 text-xs font-semibold text-hud-muted transition hover:border-hud-danger/50 hover:text-hud-danger disabled:opacity-60"
+            >
+              {loggingOut ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <LogOut className="h-3.5 w-3.5" />
+              )}
+              <span>{t.nav.logout}</span>
+            </button>
+          )}
         </div>
       </div>
     </header>
