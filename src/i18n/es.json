@@ -1,0 +1,66 @@
+{
+  "brand": {
+    "name": "CENTRAL FLEX",
+    "subtitle": "OPORTUNIDADES VERIFICADAS",
+    "protectedFooter": "Conexión protegida y monitoreada por el ADM"
+  },
+  "nav": {
+    "howItWorks": "Cómo funciona",
+    "offers": "Ofertas",
+    "myOrders": "Mis Compras",
+    "account": "Cuenta",
+    "admin": "Panel ADM",
+    "logout": "Salir",
+    "hello": "Hola",
+    "demoBanner": "Modo Vista Previa Local activo (sin credenciales de Supabase en .env.local)"
+  },
+  "common": {
+    "loading": "Cargando...",
+    "empty": "No se encontraron registros.",
+    "error": "No se pudieron cargar los datos.",
+    "retry": "Intentar de nuevo",
+    "back": "Volver",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "perItem": "por unidad",
+    "fromPrice": "desde",
+    "male": "Masculinas",
+    "female": "Femeninas",
+    "all": "Todos"
+  },
+  "auth": {
+    "loginEyebrow": "ACCESO · INICIAR SESIÓN",
+    "loginTitle": "Ingresa a tu cuenta",
+    "loginSubtitle": "Accede a tu panel y sigue tus compras.",
+    "registerEyebrow": "ACCESO · REGISTRO (COMPRADOR)",
+    "registerTitle": "Crear tu cuenta",
+    "registerSubtitle": "Todos se registran como compradores.",
+    "emailLabel": "CORREO ELECTRÓNICO",
+    "passwordLabel": "CONTRASEÑA",
+    "confirmPasswordLabel": "CONFIRMAR CONTRASEÑA",
+    "fullNameLabel": "NOMBRE COMPLETO",
+    "phoneLabel": "NÚMERO DE TELÉFONO",
+    "forgotPassword": "Olvidé mi contraseña",
+    "signIn": "Ingresar",
+    "signInGoogle": "Ingresar con Google",
+    "signUpGoogle": "Registrarse con Google",
+    "createFreeAccount": "Crear cuenta gratuita",
+    "createAccount": "Crear cuenta",
+    "alreadyHaveAccount": "Ya tengo cuenta: Ingresar",
+    "orDivider": "O",
+    "dataProtectedNotice": "Después del registro, tus datos quedan protegidos y solo pueden ser modificados por el administrador.",
+    "allowlistError": "Usa un proveedor de correo confiable (Gmail, Outlook, Hotmail, Live, Yahoo, iCloud o Proton) o ingresa con Google."
+  },
+  "home": {
+    "eyebrow": "CATÁLOGO PÚBLICO",
+    "titlePrefix": "Central",
+    "titleHighlight": "Flex",
+    "subtitle": "Plataforma verificada con pago seguro por Stripe y Zelle y entrega gestionada por el administrador.",
+    "foundationReady": "Base v1 lista",
+    "foundationDesc": "Next.js + Tailwind HUD + Lucide + i18n (PT/EN/ES) + migración SQL de Supabase configurados.",
+    "nextMilestones": "Próximos pasos: Autenticación anti-fake, Catálogo completo, Paywall Gate y Panel ADM.",
+    "viewCatalogPreview": "Ir al Login",
+    "viewAdminPreview": "Cómo Funciona"
+  }
+}

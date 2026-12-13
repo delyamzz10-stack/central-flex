@@ -1,0 +1,66 @@
+{
+  "brand": {
+    "name": "CENTRAL FLEX",
+    "subtitle": "VERIFIED OPPORTUNITIES",
+    "protectedFooter": "Connection protected and monitored by Admin"
+  },
+  "nav": {
+    "howItWorks": "How it works",
+    "offers": "Offers",
+    "myOrders": "My Orders",
+    "account": "Account",
+    "admin": "Admin Panel",
+    "logout": "Sign out",
+    "hello": "Hello",
+    "demoBanner": "Local Preview Mode active (no Supabase credentials set in .env.local)"
+  },
+  "common": {
+    "loading": "Loading...",
+    "empty": "No records found.",
+    "error": "Could not load data.",
+    "retry": "Try again",
+    "back": "Back",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "perItem": "per unit",
+    "fromPrice": "from",
+    "male": "Male",
+    "female": "Female",
+    "all": "All"
+  },
+  "auth": {
+    "loginEyebrow": "ACCESS · LOGIN",
+    "loginTitle": "Sign in to your account",
+    "loginSubtitle": "Access your dashboard and track your purchases.",
+    "registerEyebrow": "ACCESS · SIGN UP (BUYER)",
+    "registerTitle": "Create your account",
+    "registerSubtitle": "Everyone signs up as a buyer.",
+    "emailLabel": "EMAIL",
+    "passwordLabel": "PASSWORD",
+    "confirmPasswordLabel": "CONFIRM PASSWORD",
+    "fullNameLabel": "FULL NAME",
+    "phoneLabel": "PHONE NUMBER",
+    "forgotPassword": "Forgot my password",
+    "signIn": "Sign in",
+    "signInGoogle": "Sign in with Google",
+    "signUpGoogle": "Sign up with Google",
+    "createFreeAccount": "Create free account",
+    "createAccount": "Create account",
+    "alreadyHaveAccount": "Already have an account? Sign in",
+    "orDivider": "OR",
+    "dataProtectedNotice": "After registration, your details are protected and can only be changed by the platform administrator.",
+    "allowlistError": "Please use a trusted email provider (Gmail, Outlook, Hotmail, Live, Yahoo, iCloud, or Proton) or sign in with Google."
+  },
+  "home": {
+    "eyebrow": "PUBLIC CATALOG",
+    "titlePrefix": "Central",
+    "titleHighlight": "Flex",
+    "subtitle": "Verified platform with secure Stripe and Zelle checkout and administrator-managed fulfillment.",
+    "foundationReady": "v1 Foundation ready",
+    "foundationDesc": "Next.js + HUD Tailwind theme + Lucide + i18n (PT/EN/ES) + Supabase SQL migration configured.",
+    "nextMilestones": "Next milestones: Anti-fake auth, Full catalog, Paywall Gate and Admin Panel.",
+    "viewCatalogPreview": "Go to Login",
+    "viewAdminPreview": "How It Works"
+  }
+}

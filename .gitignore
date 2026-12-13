@@ -1,13 +1,24 @@
-.venv/
-__pycache__/
-*.py[cod]
-.env
-*.spec
+# Dependencias e build Next.js
+node_modules/
+.next/
+out/
 build/
 dist/
-build-site/
-dist-site/
-web/marketplace.db
-web/uploads/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Variaveis de ambiente e segredos
+.env
+.env*.local
+
+# Logs e sistema
+npm-debug.log*
+yarn-debug.log*
+.DS_Store
+
+# Legado / ambiente local
+.venv/
+__pycache__/
 data/
-temp
+temp/
