@@ -20,7 +20,11 @@ export const registerSchema = z
         message:
           "Use um provedor de e-mail confiável (Gmail, Outlook, Hotmail, Live, Yahoo, iCloud ou Proton) ou entre com Google.",
       }),
-    ddi: z.string().trim().default("+1"),
+    ddi: z
+      .string()
+      .trim()
+      .regex(/^\+\d{1,4}$/, "Código do país inválido.")
+      .default("+1"),
     telefone: z.string().trim().max(30).optional().default(""),
     password: z
       .string()

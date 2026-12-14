@@ -16,7 +16,7 @@ A v1 em **Next.js 15 (App Router, TypeScript strict) + Tailwind CSS v4 + Lucide 
 * **Design aprovado:** *Carbon Minimalist Precision* (`#0c0c0e`, superfícies `#131316` / `#1a1a1f`, bordas `#26262b`, dourado champanhe `#d4a24c`, `Inter` + `JetBrains Mono`, zero emojis, 100% ícones Lucide).
 * **Idiomas:** `PT-BR` (padrão) + `EN` + `ES` com seletor no cabeçalho (`src/i18n/`).
 * **Autenticação anti-fake (`/login`, `/cadastro`, `/esqueci-senha`, `/auth/callback`):**
-  * Google OAuth + cadastro enxuto (Nome, E-mail, Telefone DDI, Senha mín. 8 + Confirmar senha).
+  * Google OAuth + cadastro enxuto (Nome, E-mail, Telefone com DDI detectado automaticamente por IP via `cf-ipcountry` / `GET /api/geo` e 206 países disponíveis, Senha mín. 8 + Confirmar senha).
   * Validação server-side por **allowlist estrita** (`src/lib/validation/email-allowlist.ts`): aceita apenas Gmail, Outlook, Hotmail, Live, Yahoo, iCloud e Proton, bloqueando domínios descartáveis (TempMail, 1secmail etc.).
 * **Área do Comprador (`/ofertas`, `/minhas-compras`, `/conta`, `/como-funciona`):**
   * Catálogo com filtros reais, Grade de Estados (5 colunas), chips clicáveis e cards de cidades (4 colunas).
@@ -240,3 +240,18 @@ NEXT_PUBLIC_SUPPORT_WHATSAPP_URL=
 2. **Custom SMTP no Supabase:** configurar Resend ou Brevo para remover o limite de ~2 e-mails/hora do Supabase.
 3. **Limpeza automática agendada de reservas (`pg_cron`):** opcionalmente agendar `select public.release_expired_reservations();` a cada 5 minutos no Supabase (hoje a liberação já ocorre automaticamente antes de toda nova reserva e na view `catalog_items`).
 4. **Notificações ao Admin:** enviar alerta por e-mail ou webhook Telegram/WhatsApp para `delyamzz10@gmail.com` sempre que um pagamento Stripe for confirmado ou um comprovante Zelle for enviado.
+
+---
+
+## 7. Histórico de Alterações Pós-Handoff
+
+### 2026-12-14 — Detecção automática de DDI por IP no cadastro (`/cadastro`)
+* **Motivação:** substituir a lista fixa de 4 DDIs (`+1`, `+55`, `+351`, `+34`) por seleção automática do código telefônico do país de acordo com o IP do visitante, mantendo opção de troca manual entre todos os países.
+* **Implementação:**
+  * Criado `src/lib/phone/country-codes.ts` com 206 países/territórios (ISO alpha-2, nome e DDI) e helpers `normalizeCountryIso` / `getCountryByIso`.
+  * Criado `src/lib/geo/ip-country.ts` e rota dinâmica `GET /api/geo` (`src/app/api/geo/route.ts`, `Cache-Control: no-store`) com detecção em 3 camadas:
+    1. Headers de CDN no SSR (`cf-ipcountry`, `x-vercel-ip-country`, `cloudfront-viewer-country`, `x-country-code`) lidos direto em `src/app/cadastro/page.tsx`.
+    2. Lookup server-side por IP público (`api.country.is` com fallback `ipwho.is` e timeout de 2,5s; em ambiente local detecta pelo IP público da máquina).
+    3. Fallback client-side direto em `api.country.is` caso o proxy não repasse o IP.
+  * Atualizado `src/components/auth/RegisterForm.tsx` com seletor compacto (`ISO +DDI`), dropdown nativo com todos os países e proteção contra sobrescrita caso o usuário altere o país manualmente.
+  * Reforçada validação do campo `ddi` (`/^\+\d{1,4}$/`) em `src/lib/validation/auth-schemas.ts`.
