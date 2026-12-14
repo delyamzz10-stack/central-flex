@@ -182,7 +182,7 @@ export function CheckoutModal({
 
   const stepClass = (n: number) =>
     step === n
-      ? "bg-hud-gold text-[#141007]"
+      ? "bg-hud-gold text-[#04201c]"
       : step > n
         ? "bg-hud-green/15 text-hud-green"
         : "border border-hud-border bg-hud-surface-2 text-hud-muted";

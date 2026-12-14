@@ -85,7 +85,7 @@ export function AppHeader({ user = null, demoMode = false }: AppHeaderProps) {
                   href={href}
                   className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-xs font-semibold transition ${
                     active
-                      ? "border-hud-gold bg-hud-gold text-[#141007]"
+                      ? "border-hud-gold bg-hud-gold text-[#04201c]"
                       : "border-hud-border bg-hud-surface text-hud-muted hover:border-hud-gold/60 hover:text-hud-text"
                   }`}
                 >
@@ -99,7 +99,7 @@ export function AppHeader({ user = null, demoMode = false }: AppHeaderProps) {
                 href="/admin"
                 className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-semibold transition ${
                   pathname.startsWith("/admin")
-                    ? "border-hud-gold bg-hud-gold text-[#141007]"
+                    ? "border-hud-gold bg-hud-gold text-[#04201c]"
                     : "border-hud-gold/40 bg-hud-surface text-hud-gold hover:bg-hud-surface-2"
                 }`}
               >

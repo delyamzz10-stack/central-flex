@@ -50,10 +50,10 @@ export function GoogleAuthButton({
       type="button"
       onClick={handleGoogleAuth}
       disabled={loading}
-      className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-md border border-hud-border bg-hud-surface-2 px-4 py-2.5 text-xs font-semibold text-hud-text transition hover:border-hud-gold/50 disabled:cursor-not-allowed disabled:opacity-60"
+      className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-md border border-white/90 bg-white px-4 py-2.5 text-xs font-semibold text-[#1f1f1f] shadow-sm transition hover:bg-[#f3f4f6] disabled:cursor-not-allowed disabled:opacity-60"
     >
       {loading ? (
-        <Loader2 className="h-4 w-4 animate-spin text-hud-gold" />
+        <Loader2 className="h-4 w-4 animate-spin text-[#1f1f1f]" />
       ) : (
         <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
           <path

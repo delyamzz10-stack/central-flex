@@ -1,8 +1,6 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { ShieldCheck } from "lucide-react";
-import { useLocale } from "@/i18n/LocaleProvider";
 import { AppHeader } from "@/components/layout/AppHeader";
 
 interface AuthShellProps {
@@ -22,8 +20,6 @@ export function AuthShell({
   demoMode,
   children,
 }: AuthShellProps) {
-  const { t } = useLocale();
-
   return (
     <div className="flex min-h-screen flex-col">
       <AppHeader demoMode={demoMode} />
@@ -46,11 +42,6 @@ export function AuthShell({
           </p>
 
           <div className="mt-6">{children}</div>
-        </div>
-
-        <div className="mt-5 flex items-center justify-center gap-2 text-xs text-hud-muted">
-          <ShieldCheck className="h-4 w-4 text-hud-green" />
-          <span>{t.brand.protectedFooter}</span>
         </div>
       </main>
     </div>

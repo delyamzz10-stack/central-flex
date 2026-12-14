@@ -21,7 +21,7 @@ export function LanguageSwitcher() {
             onClick={() => setLocale(code)}
             className={`cursor-pointer rounded-full px-2.5 py-1 text-xs font-bold uppercase transition ${
               active
-                ? "bg-hud-gold text-[#161105]"
+                ? "bg-hud-gold text-[#04201c]"
                 : "text-hud-muted hover:text-hud-text"
             }`}
           >

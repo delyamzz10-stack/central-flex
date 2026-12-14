@@ -103,7 +103,7 @@ export function CheckoutStepSummary({
                 onClick={() => setGenderFilter(g.key)}
                 className={`cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-semibold transition ${
                   genderFilter === g.key
-                    ? "bg-hud-gold text-[#141007]"
+                    ? "bg-hud-gold text-[#04201c]"
                     : "border border-hud-border bg-hud-surface-2 text-hud-muted hover:text-hud-text"
                 }`}
               >
@@ -151,7 +151,7 @@ export function CheckoutStepSummary({
                     <span
                       className={`flex h-5 w-5 items-center justify-center rounded border ${
                         picked
-                          ? "border-hud-gold bg-hud-gold text-[#141007]"
+                          ? "border-hud-gold bg-hud-gold text-[#04201c]"
                           : "border-hud-border bg-hud-bg text-transparent"
                       }`}
                     >

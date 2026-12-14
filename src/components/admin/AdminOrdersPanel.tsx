@@ -125,7 +125,7 @@ export function AdminOrdersPanel({
             onClick={() => setFilter(tab.key)}
             className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
               filter === tab.key
-                ? "bg-hud-gold text-[#141007]"
+                ? "bg-hud-gold text-[#04201c]"
                 : "border border-hud-border bg-hud-surface text-hud-muted hover:text-hud-text"
             }`}
           >

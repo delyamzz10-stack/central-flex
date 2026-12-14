@@ -65,6 +65,7 @@ export async function POST(request: Request) {
         data: {
           nome,
           telefone: formattedPhone,
+          accepted_terms_at: new Date().toISOString(),
         },
       },
     });

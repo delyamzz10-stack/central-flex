@@ -92,7 +92,7 @@ export function AdminDashboard({
               onClick={() => setTab(key)}
               className={`inline-flex cursor-pointer items-center gap-2 rounded-md border px-4 py-2 text-xs font-bold transition ${
                 active
-                  ? "border-hud-gold bg-hud-gold text-[#141007]"
+                  ? "border-hud-gold bg-hud-gold text-[#04201c]"
                   : "border-hud-border bg-hud-surface text-hud-muted hover:border-hud-gold/50 hover:text-hud-text"
               }`}
             >

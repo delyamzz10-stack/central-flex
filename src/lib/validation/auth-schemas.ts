@@ -31,6 +31,12 @@ export const registerSchema = z
       .min(8, "A senha deve ter no mínimo 8 caracteres.")
       .max(128, "Senha muito longa."),
     confirmPassword: z.string(),
+    acceptedTerms: z.literal(true, {
+      errorMap: () => ({
+        message:
+          "Você precisa concordar com os Termos / Privacidade para criar sua conta.",
+      }),
+    }),
   })
   .refine((data) => data.password === data.confirmPassword, {
     path: ["confirmPassword"],
